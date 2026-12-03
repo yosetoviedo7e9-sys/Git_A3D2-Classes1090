@@ -1,0 +1,416 @@
+/* =====================================================================
+   ÍNDEX DE PRÀCTIQUES · style.css
+   Paleta principal: lila + groc
+   Contrastos comprovats per a WCAG 2.2 AA (mínim 4,5:1 en text)
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. VARIABLES (canvia colors, tipografies i espais des d'aquí)
+   --------------------------------------------------------------------- */
+:root {
+  /* Colors */
+  --lila-950: #24104a;   /* lila molt fosc: capçalera, peu i text sobre groc */
+  --lila-700: #5b21b6;   /* lila d'enllaços (8:1 sobre blanc)               */
+  --lila-300: #cdbdf5;   /* lila clar: textos secundaris sobre fons fosc     */
+  --lila-100: #ece5fa;   /* lila molt clar: vores i fons d'imatges           */
+  --groc-500: #ffd60a;   /* groc principal                                   */
+  --groc-100: #fff2a8;   /* groc suau per a l'efecte hover                   */
+  --fons:     #f7f3fd;   /* fons de la pàgina                                */
+  --blanc:    #ffffff;
+  --text:     #1f1538;   /* text principal (15:1 sobre blanc)                */
+  --text-suau:#4a3f66;   /* text secundari (9:1 sobre blanc)                 */
+
+  /* Tipografies */
+  --font-gotica:  "Grenze Gotisch", "UnifrakturCook", Georgia, serif;
+  --font-metal-1: "Metal Mania", "Grenze Gotisch", Georgia, serif;
+  --font-metal-2: "New Rocker", "Grenze Gotisch", Georgia, serif;
+  --font-text:    "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* Formes i ombres */
+  --radi:       1.25rem;
+  --radi-petit: 0.5rem;
+  --ombra:       0 4px 14px rgba(36, 16, 74, 0.10);
+  --ombra-hover: 0 14px 32px rgba(36, 16, 74, 0.22);
+
+  /* Espais i amplada màxima */
+  --espai: 1.75rem;
+  --amplada-max: 75rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. BASE
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--fons);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Contenidor centrat reutilitzable */
+.wrapper {
+  width: min(100% - 2rem, var(--amplada-max));
+  margin-inline: auto;
+}
+
+/* Text només per a lectors de pantalla */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Enllaç "Salta al contingut": només es veu amb el teclat */
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.75rem 1.25rem;
+  background: var(--groc-500);
+  color: var(--lila-950);
+  font-weight: 600;
+  border-radius: var(--radi-petit);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Focus visible per a navegació amb teclat (WCAG 2.4.7 / 2.4.13) */
+a:focus-visible {
+  outline: 3px solid var(--lila-950);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--groc-500);
+  border-radius: var(--radi-petit);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. CAPÇALERA
+   --------------------------------------------------------------------- */
+.site-header {
+  background: var(--lila-950);
+  color: var(--blanc);
+  padding-block: 3rem 2.5rem;
+  border-bottom: 8px solid var(--groc-500);
+}
+
+.site-header__title {
+  margin: 0;
+  font-family: var(--font-gotica);
+  font-weight: 800;
+  font-size: clamp(2.8rem, 8vw, 5.5rem);
+  line-height: 1;
+  color: var(--groc-500);
+}
+
+.site-header__subtitle {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-metal-2);
+  font-size: clamp(1.25rem, 3vw, 1.9rem);
+  line-height: 1.3;
+  color: var(--blanc);
+}
+
+/* Dades del curs, centre, professor i autor (CSS Grid) */
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 2rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(205, 189, 245, 0.35);
+}
+
+.meta__item dt {
+  font-size: 0.9rem;
+  color: var(--lila-300);
+}
+
+.meta__item dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+/* Insígnia "ISE1" */
+.meta__badge {
+  display: inline-block;
+  padding: 0.05rem 0.9rem;
+  background: var(--groc-500);
+  color: var(--lila-950);
+  font-family: var(--font-metal-1);
+  font-weight: 400;
+  font-size: 1.35rem;
+  border-radius: 999px;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. GRAELLA DE TARGETES (mòbil primer)
+   1 columna en mòbil · 2 en tauleta · 3 en ordinador
+   --------------------------------------------------------------------- */
+main {
+  padding-block: 3rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espai);
+}
+
+/* Tauleta */
+@media (min-width: 40em) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Ordinador */
+@media (min-width: 64em) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   5. TARGETA (Flexbox en columna: el peu sempre queda a baix)
+   --------------------------------------------------------------------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--blanc);
+  border: 2px solid var(--lila-100);
+  border-top: 6px solid var(--groc-500);
+  border-radius: var(--radi);
+  box-shadow: var(--ombra);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+/* Efecte hover i també quan algun enllaç de dins té el focus */
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: var(--ombra-hover);
+  border-color: var(--lila-700);
+  border-top-color: var(--groc-500);
+}
+
+/* Imatge */
+.card__media {
+  margin: 0;
+  background: var(--lila-100);       /* es veu si la imatge encara no existeix */
+  aspect-ratio: 16 / 9;
+}
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cos de la targeta */
+.card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;                           /* ocupa l'espai sobrant */
+  padding: 1.5rem 1.5rem 1rem;
+}
+
+/* Etiqueta RA / AEA */
+.card__tag {
+  align-self: flex-start;
+  margin: 0 0 0.75rem;
+  padding: 0 0.85rem;
+  background: var(--groc-500);
+  color: var(--lila-950);
+  font-family: var(--font-metal-1);
+  font-size: 1.2rem;
+  line-height: 1.7;
+  border-radius: 999px;
+}
+
+.card__title {
+  margin: 0;
+  font-family: var(--font-gotica);
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: var(--lila-950);
+}
+
+.card__subtitle {
+  margin: 0.35rem 0 0;
+  font-weight: 600;
+  color: var(--lila-700);
+}
+
+.card__text {
+  margin: 0.9rem 0 0;
+  color: var(--text-suau);
+}
+
+/* Llista d'enllaços a les pràctiques */
+.card__links {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card__links li {
+  position: relative;
+  padding-left: 1.25rem;
+}
+
+/* Vinyeta quadrada groga */
+.card__links li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.95em;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: var(--groc-500);
+  border: 2px solid var(--lila-950);
+  transform: rotate(45deg);
+}
+
+.card__links a {
+  display: inline-block;
+  padding: 0.35rem 0.4rem;           /* àrea de clic còmoda (WCAG 2.5.8) */
+  color: var(--lila-700);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radi-petit);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card__links a:hover {
+  background: var(--groc-100);
+  color: var(--lila-950);
+}
+
+/* Peu de la targeta: un enllaç a cada extrem */
+.card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--fons);
+  border-top: 2px solid var(--lila-100);
+}
+
+.card__footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  color: var(--lila-700);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radi-petit);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card__footer a:hover {
+  background: var(--groc-500);
+  color: var(--lila-950);
+}
+
+
+/* ---------------------------------------------------------------------
+   6. PEU DE PÀGINA
+   --------------------------------------------------------------------- */
+.site-footer {
+  background: var(--lila-950);
+  color: var(--blanc);
+  padding-block: 2.5rem;
+  border-top: 8px solid var(--groc-500);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2rem;
+}
+
+.site-footer__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-gotica);
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--groc-500);
+}
+
+.site-footer p {
+  margin: 0 0 0.25rem;
+}
+
+.site-footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  color: var(--groc-500);
+  text-underline-offset: 3px;
+}
+.site-footer a:hover {
+  color: var(--blanc);
+}
+
+/* Focus sobre fons fosc: contorn groc */
+.site-footer a:focus-visible {
+  outline-color: var(--groc-500);
+  box-shadow: 0 0 0 6px var(--lila-950);
+}
+
+
+/* ---------------------------------------------------------------------
+   7. ACCESSIBILITAT: moviment reduït
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card,
+  .card__links a,
+  .card__footer a {
+    transition: none;
+  }
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+}

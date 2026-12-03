@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Índex de pràctiques · 1090 Realització de projectes multimèdia interactius</title>
+  <meta name="description" content="Índex de treballs, exercicis i pràctiques del mòdul 1090 – Realització de projectes multimèdia interactius (ISE1).">
+
+  <!-- ================================================================
+       TIPOGRAFIES (Google Fonts)
+       - Grenze Gotisch : gòtica moderna (títols)
+       - Metal Mania    : estil metal (etiquetes)
+       - New Rocker     : estil metal (subtítol de la capçalera)
+       - Inter          : text de lectura (llegible i neutra)
+       ================================================================ -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600;800&family=Inter:wght@400;600&family=Metal+Mania&family=New+Rocker&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="indexstyle.css">
+</head>
+<body>
+
+  <!-- Enllaç per saltar directament al contingut (navegació amb teclat) -->
+  <a class="skip-link" href="#contingut">Salta al contingut principal</a>
+
+  <!-- ================================================================
+       CAPÇALERA
+       ================================================================ -->
+  <header class="site-header">
+    <div class="wrapper">
+      <hgroup class="site-header__titles">
+        <h1 class="site-header__title">Índex de pràctiques</h1>
+        <p class="site-header__subtitle">1090 – Realització de projectes multimèdia interactius</p>
+      </hgroup>
+
+      <dl class="meta">
+        <div class="meta__item">
+          <dt>Curs</dt>
+          <dd><span class="meta__badge">ISE1</span></dd>
+        </div>
+        <div class="meta__item">
+          <dt>Centre</dt>
+          <dd>Institut Tecnològic de Barcelona</dd>
+        </div>
+        <div class="meta__item">
+          <dt>Professor</dt>
+          <dd>Sergio Garrido</dd>
+        </div>
+        <div class="meta__item">
+          <dt>Autor de la pàgina</dt>
+          <dd>Yoset Oviedo</dd>
+        </div>
+      </dl>
+    </div>
+  </header>
+
+  <!-- ================================================================
+       CONTINGUT PRINCIPAL: BLOCS TEMÀTICS
+       ================================================================ -->
+  <main id="contingut" class="wrapper">
+    <section aria-labelledby="titol-blocs">
+      <h2 id="titol-blocs" class="visually-hidden">Blocs temàtics del curs</h2>
+
+      <!-- ============================================================
+           COM AFEGIR UN BLOC NOU:
+           1. Copia tot un <article class="card"> ... </article>.
+           2. Enganxa'l darrere de l'últim bloc, dins de <div class="cards">.
+           3. Canvia la imatge, l'etiqueta, els textos i els enllaços.
+           La graella (CSS Grid) l'acoloca sola: no cal tocar el CSS.
+           ============================================================ -->
+      <div class="cards">
+
+        <!-- ========================= BLOC 1 ========================= -->
+        <article class="card">
+
+          <!-- Imatge del bloc: desa-la a la carpeta img/ -->
+          <figure class="card__media">
+            <img src="img/bloc-01.jpg" width="640" height="360" loading="lazy"
+                 alt="ESCRIU AQUÍ UNA DESCRIPCIÓ DE LA IMATGE DEL BLOC 1">
+          </figure>
+
+          <div class="card__body">
+            <!-- Etiqueta: RA (resultat d'aprenentatge) o AEA (activitat d'ensenyament i aprenentatge) -->
+            <p class="card__tag">RA 1</p>
+            <h3 class="card__title">Títol del bloc 1</h3>
+            <p class="card__subtitle">Subtítol del bloc 1</p>
+            <p class="card__text">
+              Escriu aquí una descripció breu del bloc: què s'hi treballa
+              i quins continguts es treballen.
+            </p>
+
+            <!-- Llista de pràctiques: una carpeta independent per cada pràctica (rutes relatives) -->
+            <ul class="card__links" aria-label="Exercicis i pràctiques del bloc 1">
+              <li><a href="bloc-01/exercici-01/index.html">Exercici 1: escriu el nom</a></li>
+              <li><a href="bloc-01/exemple-01/index.html">Exemple 1: escriu el nom</a></li>
+              <li><a href="bloc-01/practica-01/index.html">Pràctica 1: escriu el nom</a></li>
+            </ul>
+          </div>
+
+          <!-- Peu de la targeta: un enllaç a cada extrem -->
+          <footer class="card__footer">
+            <a href="apunts/bloc-01.pdf">Apunts<span class="visually-hidden"> del bloc 1</span></a>
+            <a href="https://github.com/EL-TEU-USUARI/EL-TEU-REPOSITORI/tree/main/bloc-01">GitHub<span class="visually-hidden"> del bloc 1</span></a>
+          </footer>
+        </article>
+
+        <!-- ========================= BLOC 2 ========================= -->
+        <article class="card">
+          <figure class="card__media">
+            <img src="img/bloc-02.jpg" width="640" height="360" loading="lazy"
+                 alt="ESCRIU AQUÍ UNA DESCRIPCIÓ DE LA IMATGE DEL BLOC 2">
+          </figure>
+
+          <div class="card__body">
+            <p class="card__tag">AEA 1</p>
+            <h3 class="card__title">Títol del bloc 2</h3>
+            <p class="card__subtitle">Subtítol del bloc 2</p>
+            <p class="card__text">
+              Escriu aquí una descripció breu del bloc: què s'hi treballa
+              i quins continguts es treballen.
+            </p>
+
+            <ul class="card__links" aria-label="Exercicis i pràctiques del bloc 2">
+              <li><a href="bloc-02/exercici-01/index.html">Exercici 1: escriu el nom</a></li>
+              <li><a href="bloc-02/practica-01/index.html">Pràctica 1: escriu el nom</a></li>
+            </ul>
+          </div>
+
+          <footer class="card__footer">
+            <a href="apunts/bloc-02.pdf">Apunts<span class="visually-hidden"> del bloc 2</span></a>
+            <a href="https://github.com/EL-TEU-USUARI/EL-TEU-REPOSITORI/tree/main/bloc-02">GitHub<span class="visually-hidden"> del bloc 2</span></a>
+          </footer>
+        </article>
+
+        <!-- ========================= BLOC 3 ========================= -->
+        <article class="card">
+          <figure class="card__media">
+            <img src="img/bloc-03.jpg" width="640" height="360" loading="lazy"
+                 alt="ESCRIU AQUÍ UNA DESCRIPCIÓ DE LA IMATGE DEL BLOC 3">
+          </figure>
+
+          <div class="card__body">
+            <p class="card__tag">RA 2</p>
+            <h3 class="card__title">Títol del bloc 3</h3>
+            <p class="card__subtitle">Subtítol del bloc 3</p>
+            <p class="card__text">
+              Escriu aquí una descripció breu del bloc: què s'hi treballa
+              i quins continguts es treballen.
+            </p>
+
+            <ul class="card__links" aria-label="Exercicis i pràctiques del bloc 3">
+              <li><a href="bloc-03/exemple-01/index.html">Exemple 1: escriu el nom</a></li>
+              <li><a href="bloc-03/practica-01/index.html">Pràctica 1: escriu el nom</a></li>
+            </ul>
+          </div>
+
+          <footer class="card__footer">
+            <a href="apunts/bloc-03.pdf">Apunts<span class="visually-hidden"> del bloc 3</span></a>
+            <a href="https://github.com/EL-TEU-USUARI/EL-TEU-REPOSITORI/tree/main/bloc-03">GitHub<span class="visually-hidden"> del bloc 3</span></a>
+          </footer>
+        </article>
+
+      </div><!-- /.cards -->
+    </section>
+  </main>
+
+  <!-- ================================================================
+       PEU DE PÀGINA
+       ================================================================ -->
+  <footer class="site-footer">
+    <div class="wrapper site-footer__grid">
+
+      <section aria-labelledby="peu-contacte">
+        <h2 id="peu-contacte" class="site-footer__title">Contacte</h2>
+        <p>Yoset Oviedo</p>
+        <ul class="site-footer__list">
+          <!-- CANVIA aquestes dades per les teves -->
+          <li><a href="mailto:EL-TEU-CORREU@EXEMPLE.CAT">EL-TEU-CORREU@EXEMPLE.CAT</a></li>
+          <li><a href="https://github.com/EL-TEU-USUARI">Perfil de GitHub</a></li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="peu-curs">
+        <h2 id="peu-curs" class="site-footer__title">Curs acadèmic</h2>
+        <p>2026-2027</p>
+        <p>Institut Tecnològic de Barcelona</p>
+      </section>
+
+      <section aria-labelledby="peu-llicencia">
+        <h2 id="peu-llicencia" class="site-footer__title">Llicència</h2>
+        <p>
+          Aquesta obra està subjecta a la llicència
+          <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.ca" rel="license">
+            Creative Commons CC BY-NC-SA 4.0</a>.
+        </p>
+      </section>
+
+    </div>
+  </footer>
+
+</body>
+</html>
