@@ -1,0 +1,486 @@
+/* =====================================================================
+   ÍNDEX DE PRÀCTIQUES · style.css  (versió MEDIEVAL)
+   Paleta heràldica: lila reial + or (groc) sobre pergamí
+   Contrastos pensats per a WCAG 2.2 AA (mínim 4,5:1 en text)
+   No cal tocar l'HTML: tot l'aspecte medieval és CSS.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. VARIABLES (canvia colors, tipografies i espais des d'aquí)
+   --------------------------------------------------------------------- */
+:root {
+  /* Colors heràldics */
+  --lila-950: #24104a;   /* lila reial fosc: capçalera, peu, marcs     */
+  --lila-700: #5b21b6;   /* lila d'enllaços (≈7:1 sobre pergamí)        */
+  --lila-300: #cdbdf5;   /* lila clar per a text sobre fons fosc        */
+  --lila-100: #ece5fa;   /* lila molt clar                               */
+  --groc-500: #ffd60a;   /* or                                           */
+  --groc-100: #fff2a8;   /* or suau (hover)                              */
+
+  /* Pergamí */
+  --pergami:       #f2e7c9;   /* fons de la pàgina                       */
+  --pergami-clar:  #fbf5e3;   /* fons de les targetes                    */
+  --pergami-fosc:  #e6d6a8;   /* peu de les targetes                     */
+
+  /* Tinta */
+  --text:      #1f1538;       /* text principal                          */
+  --text-suau: #4a3f66;       /* text secundari                          */
+  --blanc:     #ffffff;
+
+  /* Tipografies */
+  --font-gotica:  "Grenze Gotisch", "UnifrakturCook", Georgia, serif;
+  --font-metal-1: "Metal Mania", "Grenze Gotisch", Georgia, serif;
+  --font-metal-2: "New Rocker", "Grenze Gotisch", Georgia, serif;
+  --font-text:    "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+
+  /* Formes i ombres */
+  --radi:        1rem;
+  --radi-petit:  0.5rem;
+  --ombra:       0 6px 16px rgba(36, 16, 74, 0.18);
+  --ombra-hover: 0 16px 34px rgba(36, 16, 74, 0.32);
+
+  /* Espais */
+  --espai: 2rem;
+  --amplada-max: 75rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. BASE
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fons de pergamí: taques de llum i ombra + fibres molt subtils */
+body {
+  margin: 0;
+  background-color: var(--pergami);
+  background-image:
+    radial-gradient(circle at 15% 8%,  rgba(255, 255, 255, 0.55), transparent 40%),
+    radial-gradient(circle at 85% 92%, rgba(130, 90, 30, 0.16),  transparent 45%),
+    repeating-linear-gradient(45deg, rgba(130, 90, 30, 0.035) 0 2px, transparent 2px 7px);
+  color: var(--text);
+  font-family: var(--font-text);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Contenidor centrat reutilitzable */
+.wrapper {
+  width: min(100% - 2.5rem, var(--amplada-max));
+  margin-inline: auto;
+}
+
+/* Text només per a lectors de pantalla */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Enllaç "Salta al contingut": només es veu amb el teclat */
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.75rem 1.25rem;
+  background: var(--groc-500);
+  color: var(--lila-950);
+  font-weight: 600;
+  border-radius: var(--radi-petit);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Focus visible per a navegació amb teclat (WCAG 2.4.7 / 2.4.13) */
+a:focus-visible {
+  outline: 3px solid var(--lila-950);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px var(--groc-500);
+  border-radius: var(--radi-petit);
+}
+
+
+/* ---------------------------------------------------------------------
+   3. CAPÇALERA: estandart reial amb teixit heràldic i filet daurat
+   --------------------------------------------------------------------- */
+.site-header {
+  background-color: var(--lila-950);
+  /* Quadrícula de rombes daurats molt tènue (teixit heràldic) */
+  background-image:
+    repeating-linear-gradient( 45deg, rgba(255, 214, 10, 0.07) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, rgba(255, 214, 10, 0.07) 0 1px, transparent 1px 26px);
+  color: var(--blanc);
+  padding-block: 3.25rem 2.5rem;
+  border-bottom: 10px double var(--groc-500);   /* doble filet d'or */
+}
+
+.site-header__title {
+  margin: 0;
+  font-family: var(--font-gotica);
+  font-weight: 800;
+  font-size: clamp(3rem, 9vw, 6rem);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--groc-500);
+  text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.45);   /* relleu gravat */
+}
+
+.site-header__subtitle {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-metal-2);
+  font-size: clamp(1.25rem, 3vw, 1.9rem);
+  line-height: 1.3;
+  color: var(--blanc);
+}
+
+/* Ornament sota el títol: filet daurat amb flor de lis al centre */
+.site-header__titles::after {
+  content: "⚜";
+  content: "⚜" / "";                  /* amagat per als lectors de pantalla */
+  display: block;
+  max-width: 22rem;
+  margin-top: 1.25rem;
+  text-align: center;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--groc-500);
+  background:
+    linear-gradient(var(--groc-500), var(--groc-500)) left  center / calc(50% - 1.5rem) 2px no-repeat,
+    linear-gradient(var(--groc-500), var(--groc-500)) right center / calc(50% - 1.5rem) 2px no-repeat;
+}
+
+/* Dades del curs, centre, professor i autor (CSS Grid) */
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1.25rem 2rem;
+  margin: 2rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 4px double rgba(255, 214, 10, 0.55);
+}
+
+.meta__item dt {
+  font-size: 0.9rem;
+  color: var(--lila-300);
+}
+
+.meta__item dd {
+  margin: 0.15rem 0 0;
+  font-weight: 600;
+}
+
+/* Insígnia "ISE1" (com un segell d'or) */
+.meta__badge {
+  display: inline-block;
+  padding: 0.05rem 0.9rem;
+  background: var(--groc-500);
+  color: var(--lila-950);
+  font-family: var(--font-metal-1);
+  font-weight: 400;
+  font-size: 1.35rem;
+  border: 2px solid var(--blanc);
+  border-radius: 999px;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. GRAELLA DE TARGETES (mòbil primer)
+   1 columna en mòbil · 2 en tauleta · 3 en ordinador
+   --------------------------------------------------------------------- */
+main {
+  padding-block: 3.5rem;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--espai);
+}
+
+/* Tauleta */
+@media (min-width: 40em) {
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Ordinador */
+@media (min-width: 64em) {
+  .cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   5. TARGETA: full il·luminat amb marc daurat i vora lila
+   (Flexbox en columna: el peu sempre queda a baix)
+   --------------------------------------------------------------------- */
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--pergami-clar);
+  border: 3px solid var(--groc-500);                       /* marc d'or  */
+  border-radius: var(--radi);
+  box-shadow: 0 0 0 3px var(--lila-950), var(--ombra);     /* vora lila  */
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Efecte hover i també quan algun enllaç de dins té el focus */
+.card:hover,
+.card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 0 0 3px var(--lila-950), var(--ombra-hover);
+}
+
+/* Imatge dins d'una finestra d'arc (estil romànic) */
+.card__media {
+  margin: 1rem 1rem 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--lila-100);       /* es veu si la imatge encara no existeix */
+  border: 3px solid var(--lila-950);
+  border-radius: 50% 50% var(--radi-petit) var(--radi-petit) / 38% 38% var(--radi-petit) var(--radi-petit);
+}
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Cos de la targeta */
+.card__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;                           /* ocupa l'espai sobrant */
+  padding: 1.25rem 1.5rem 1rem;
+}
+
+/* Etiqueta RA / AEA: banderola lila amb cua de bandera (swallowtail) */
+.card__tag {
+  align-self: flex-start;
+  margin: 0 0 0.9rem -1.5rem;        /* arriba fins a la vora de la targeta */
+  padding: 0.1rem 2rem 0.1rem 1.5rem;
+  background: var(--lila-950);
+  color: var(--groc-500);
+  font-family: var(--font-metal-1);
+  font-size: 1.2rem;
+  line-height: 1.7;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 0.9rem) 50%, 100% 100%, 0 100%);
+}
+
+.card__title {
+  margin: 0;
+  font-family: var(--font-gotica);
+  font-weight: 800;
+  font-size: 2rem;
+  line-height: 1.1;
+  color: var(--lila-950);
+}
+
+.card__subtitle {
+  margin: 0.4rem 0 0;
+  font-weight: 600;
+  color: var(--lila-700);
+}
+
+.card__text {
+  margin: 0.9rem 0 0;
+  color: var(--text-suau);
+}
+
+/* Caplletra il·luminada (com als manuscrits) */
+.card__text::first-letter {
+  float: left;
+  padding: 0.05em 0.12em 0 0;
+  font-family: var(--font-gotica);
+  font-weight: 800;
+  font-size: 3.4em;
+  line-height: 0.8;
+  color: var(--lila-950);
+  text-shadow: 2px 2px 0 var(--groc-500);
+}
+
+/* Llista d'enllaços a les pràctiques */
+.card__links {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  clear: both;
+}
+
+.card__links li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+
+/* Vinyeta: rombe heràldic d'or amb vora lila */
+.card__links li::before {
+  content: "";
+  position: absolute;
+  left: 0.15rem;
+  top: 0.95em;
+  width: 0.6rem;
+  height: 0.6rem;
+  background: var(--groc-500);
+  border: 2px solid var(--lila-950);
+  transform: rotate(45deg);
+}
+
+.card__links a {
+  display: inline-block;
+  padding: 0.35rem 0.4rem;           /* àrea de clic còmoda (WCAG 2.5.8) */
+  color: var(--lila-700);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radi-petit);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card__links a:hover {
+  background: var(--groc-100);
+  color: var(--lila-950);
+}
+
+/* Peu de la targeta: un enllaç a cada extrem */
+.card__footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 1rem;
+  background: var(--pergami-fosc);
+  border-top: 4px double var(--lila-950);
+}
+
+.card__footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.6rem;
+  color: var(--lila-700);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: var(--radi-petit);
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.card__footer a:hover {
+  background: var(--groc-500);
+  color: var(--lila-950);
+}
+
+
+/* ---------------------------------------------------------------------
+   6. PEU DE PÀGINA: muralla amb merlets
+   --------------------------------------------------------------------- */
+.site-footer {
+  position: relative;
+  margin-top: 1.5rem;                /* espai per als merlets */
+  background-color: var(--lila-950);
+  background-image:
+    repeating-linear-gradient( 45deg, rgba(255, 214, 10, 0.07) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, rgba(255, 214, 10, 0.07) 0 1px, transparent 1px 26px);
+  color: var(--blanc);
+  padding-block: 2.5rem;
+}
+
+/* Merlets de castell a la part superior */
+.site-footer::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -1.25rem;
+  height: 1.25rem;
+  background: repeating-linear-gradient(90deg, var(--lila-950) 0 1.75rem, transparent 1.75rem 3.5rem);
+}
+
+.site-footer__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  gap: 2rem;
+}
+
+.site-footer__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-gotica);
+  font-weight: 800;
+  font-size: 1.6rem;
+  color: var(--groc-500);
+}
+
+/* Flor de lis decorativa davant de cada títol del peu */
+.site-footer__title::before {
+  content: "⚜ ";
+  content: "⚜ " / "";
+}
+
+.site-footer p {
+  margin: 0 0 0.25rem;
+}
+
+.site-footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer a {
+  color: var(--groc-500);
+  text-underline-offset: 3px;
+}
+.site-footer a:hover {
+  color: var(--blanc);
+}
+
+/* Focus sobre fons fosc: contorn groc */
+.site-footer a:focus-visible {
+  outline-color: var(--groc-500);
+  box-shadow: 0 0 0 6px var(--lila-950);
+}
+
+
+/* ---------------------------------------------------------------------
+   7. ACCESSIBILITAT: moviment reduït
+   --------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card,
+  .card__links a,
+  .card__footer a {
+    transition: none;
+  }
+  .card:hover,
+  .card:focus-within {
+    transform: none;
+  }
+}
